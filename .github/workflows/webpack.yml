@@ -22,3 +22,26 @@ jobs:
       run: |
         npm install
         npm run build
+  
+    - name: Move site assets into a folder
+      run: |
+        mkdir artifact_files
+        mv build/ css/ index.html ./artifact_files
+
+    - name: Upload files as artifact
+      id: deployment
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: ./artifact_files/
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
