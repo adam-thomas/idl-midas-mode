@@ -23,8 +23,8 @@
     "react-dom": "^19.3.1"
   },
   "scripts": {
-    "dev": "webpack --mode development ./js/main.js --config webpack.dev.js",
-    "build": "webpack --mode production ./js/main.js --config webpack.prod.js"
+    "dev": "BABEL_ENV=development webpack ./js/main.js --config webpack.dev.js",
+    "build": "BABEL_ENV=production webpack ./js/main.js --config webpack.prod.js"
   },
   "engines": {
     "node": "26.x"

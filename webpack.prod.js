@@ -2,6 +2,7 @@ import path from "node:path";
 
 
 export default {
+  mode: "production",
   module: {
     rules: [
       {
