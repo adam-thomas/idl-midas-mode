@@ -3,6 +3,8 @@ import ReactDOM from "react-dom";
 
 import App from "./app";
 
+import "../css/main.css";
+
 
 function initialise() {
     // Grab the element we're injecting into.
