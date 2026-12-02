@@ -1,7 +1,7 @@
-import React from "react";
-import ReactDOM from "react-dom";
+import {StrictMode} from 'react';
+import {createRoot} from 'react-dom/client';
 
-import App from "./app";
+import App from "./app.js";
 
 import "../css/main.css";
 
@@ -16,8 +16,15 @@ function initialise() {
         return;
     }
     
-    // Create the React UI.
-    ReactDOM.render(<App />, target);
+    // Create the React UI.    
+    // TODO: when using TypeScript, add non-null (!) assertion operator
+    // const root = createRoot(target!);
+    const root = createRoot(target);
+    root.render(
+        <StrictMode>
+            <App />
+        </StrictMode>,
+    );
 }
 
 initialise();

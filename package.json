@@ -7,9 +7,9 @@
   "author": "Adam Thomas",
   "license": "MIT",
   "private": false,
+  "type": "module",
   "devDependencies": {
     "@babel/core": "^8.1.4",
-    "@babel/plugin-proposal-decorators": "^8.0.2",
     "@babel/preset-env": "^8.1.4",
     "@babel/preset-react": "^8.0.1",
     "babel-loader": "^10.1.1",
@@ -23,8 +23,8 @@
     "react-dom": "^19.3.1"
   },
   "scripts": {
-    "dev": "webpack --mode development ./js/main.js --output ./build/react.js --config webpack.dev.js",
-    "build": "webpack --mode production ./js/main.js --output ./build/react.js --config webpack.prod.js"
+    "dev": "webpack --mode development ./js/main.js --config webpack.dev.js",
+    "build": "webpack --mode production ./js/main.js --config webpack.prod.js"
   },
   "engines": {
     "node": "26.x"

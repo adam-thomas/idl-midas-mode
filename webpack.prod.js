@@ -21,4 +21,7 @@ module.exports = {
         },
       ]
     },
+    output: {
+      path: path.resolve(import.meta.dirname, "build"),
+    },
 };
