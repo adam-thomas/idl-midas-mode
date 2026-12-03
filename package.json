@@ -27,7 +27,8 @@
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
   },
   "scripts": {
     "dev": "BABEL_ENV=development webpack --config webpack.dev.ts",
