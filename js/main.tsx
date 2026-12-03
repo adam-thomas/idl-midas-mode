@@ -1,7 +1,8 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { RouterProvider } from "@tanstack/react-router";
 
-import App from "./app";
+import { router } from "./router";
 
 import "../css/main.css";
 
@@ -16,13 +17,11 @@ function initialise() {
         return;
     }
     
-    // Create the React UI.    
-    // TODO: when using TypeScript, add non-null (!) assertion operator
-    // const root = createRoot(target!);
+    // Create the React UI.
     const root = createRoot(target);
     root.render(
         <StrictMode>
-            <App />
+            <RouterProvider router={router} />
         </StrictMode>,
     );
 }
