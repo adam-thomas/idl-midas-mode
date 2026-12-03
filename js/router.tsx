@@ -1,4 +1,5 @@
 import {
+    Link,
     Outlet,
     createRootRoute,
     createRoute,
@@ -8,13 +9,31 @@ import App from "./app";
 
 
 const rootRoute = createRootRoute({
-    component: () => (<Outlet />),
+    component: () => (    
+      <>
+        <div className="p-2 flex gap-2">
+          <Link to="/" className="[&.active]:font-bold">
+            Home
+          </Link>{' '}
+          <Link to="/about" className="[&.active]:font-bold">
+            About
+          </Link>
+        </div>
+        <hr />
+        <Outlet />
+      </>
+    ),
 })
 
 const routeTree = rootRoute.addChildren([
     createRoute({
         getParentRoute: () => rootRoute,
         path: "/",
+        component: App,
+    }),
+    createRoute({
+        getParentRoute: () => rootRoute,
+        path: "/about",
         component: App,
     }),
 ])
