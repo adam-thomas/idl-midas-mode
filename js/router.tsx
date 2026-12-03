@@ -42,6 +42,15 @@ export const router = createRouter({
     routeTree,
     defaultPreload: "intent",
     scrollRestoration: true,
+
+    rewrite: {
+        input: ({ url: string }) => {
+            return url.replace(process.env.base_path, "");
+        },
+        output: ({ url }) => {
+            return process.env.base_path + url;
+        },
+    },
 })
 
 declare module "@tanstack/react-router" {
