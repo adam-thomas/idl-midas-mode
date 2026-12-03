@@ -12,9 +12,16 @@
     "@babel/core": "^8.1.4",
     "@babel/preset-env": "^8.1.4",
     "@babel/preset-react": "^8.0.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "babel-loader": "^10.1.1",
     "css-loader": "^7.1.5",
     "style-loader": "^4.0.0",
+    "ts-loader": "^9.6.2",
+    "ts-node": "^10.9.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.1"
   },
@@ -23,10 +30,13 @@
     "react-dom": "^19.3.1"
   },
   "scripts": {
-    "dev": "BABEL_ENV=development webpack ./js/main.js --config webpack.dev.js",
-    "build": "BABEL_ENV=production webpack ./js/main.js --config webpack.prod.js"
+    "dev": "BABEL_ENV=development webpack --config webpack.dev.ts",
+    "build": "BABEL_ENV=production webpack --config webpack.prod.ts"
   },
   "engines": {
     "node": "26.x"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
