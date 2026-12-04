@@ -1,13 +1,13 @@
 import React from "react";
-import { useGlobalState } from "./state/state";
+import { useGlobalState } from "../state/state";
 
 
-export default function About() {
+export default function App() {
     const { counter, increment } = useGlobalState()
 
     return (
         <div id="app">
-            <h1>About {counter}</h1>
+            <h1>Hello world {counter}</h1>
             <button onClick={increment}>Increment</button>
         </div>
     );

@@ -1,13 +1,14 @@
 import {
     Link,
     Outlet,
+    createHashHistory,
     createRootRoute,
     createRoute,
     createRouter,
 } from "@tanstack/react-router";
 
-import App from "./app";
-import About from "./about";
+import App from "./pages/app";
+import About from "./pages/about";
 
 
 const rootRoute = createRootRoute({
@@ -15,7 +16,7 @@ const rootRoute = createRootRoute({
       <>
         <div className="p-2 flex gap-2">
           <Link to="/" className="[&.active]:font-bold">
-            Home
+            Home2
           </Link>{' '}
           <Link to="/about" className="[&.active]:font-bold">
             About
@@ -45,6 +46,7 @@ export const router = createRouter({
     defaultPreload: "intent",
     scrollRestoration: true,
     basepath: process.env.base_path!,
+    history: createHashHistory(),
 });
 
 declare module "@tanstack/react-router" {
