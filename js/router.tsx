@@ -45,7 +45,6 @@ export const router = createRouter({
     routeTree,
     defaultPreload: "intent",
     scrollRestoration: true,
-    basepath: process.env.base_path!,
     history: createHashHistory(),
 });
 

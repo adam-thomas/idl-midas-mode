@@ -38,16 +38,6 @@ export default (env: { production: boolean }): webpack.Configuration => {
       filename: "main.js",
       path: path.resolve(__dirname, "build"),
     },
-    plugins: [
-      new webpack.EnvironmentPlugin({
-        base_path: (
-          env.production
-            ? "/idl-midas-mode"
-            : ""
-        ),
-        allow_unsafe_file_access: !env.production,
-      })
-    ],
     watch: !env.production,
   }
 };
