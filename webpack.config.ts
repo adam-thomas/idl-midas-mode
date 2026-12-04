@@ -42,8 +42,8 @@ export default (env: { production: boolean }): webpack.Configuration => {
       new webpack.EnvironmentPlugin({
         base_path: (
           env.production
-            ? "https://adam-thomas.github.io/idl-midas-mode"
-            : "file://" + path.resolve(__dirname, "index.html")
+            ? "/idl-midas-mode"
+            : path.resolve(__dirname, "index.html")
         ),
         allow_unsafe_file_access: !env.production,
       })
