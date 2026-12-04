@@ -43,7 +43,7 @@ export default (env: { production: boolean }): webpack.Configuration => {
         base_path: (
           env.production
             ? "/idl-midas-mode"
-            : path.resolve(__dirname, "index.html")
+            : ""
         ),
         allow_unsafe_file_access: !env.production,
       })

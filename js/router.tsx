@@ -44,7 +44,6 @@ export const router = createRouter({
     routeTree,
     defaultPreload: "intent",
     scrollRestoration: true,
-    protocolAllowlist: process.env.allow_unsafe_file_access ? ["file:"] : undefined,
     basepath: process.env.base_path!,
 });
 

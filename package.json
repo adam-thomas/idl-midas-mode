@@ -18,6 +18,7 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "babel-loader": "^10.1.1",
     "css-loader": "^7.1.5",
+    "http-server": "^14.1.1",
     "style-loader": "^4.0.0",
     "ts-loader": "^9.6.2",
     "ts-node": "^10.9.2",
@@ -33,6 +34,7 @@
   },
   "scripts": {
     "dev": "BABEL_ENV=development webpack --config webpack.config.ts",
+    "start": "http-server -o",
     "build": "BABEL_ENV=production webpack --env production --config webpack.config.ts"
   },
   "engines": {
