@@ -1,6 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "url";
-import webpack, { EnvironmentPlugin } from "webpack";
+import webpack from "webpack";
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -39,12 +39,13 @@ export default (env: { production: boolean }): webpack.Configuration => {
       path: path.resolve(__dirname, "build"),
     },
     plugins: [
-      new EnvironmentPlugin({
+      new webpack.EnvironmentPlugin({
         base_path: (
           env.production
             ? "https://adam-thomas.github.io/idl-midas-mode"
             : "file://" + path.resolve(__dirname, "index.html")
         ),
+        allow_unsafe_file_access: !env.production,
       })
     ],
     watch: !env.production,
