@@ -1,4 +1,4 @@
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, reaction } from "mobx";
 
 
 export class Team {
@@ -17,6 +17,23 @@ class GlobalState {
 
     constructor() {
         makeAutoObservable(this);
+
+        // If any previous data for this page is cached in local storage, retrieve
+        // it and apply it to the state.
+        const localStorageData = window.localStorage.getItem("midasData")
+        if (localStorageData !== null) {
+            Object.assign(this, JSON.parse(localStorageData));
+        }
+
+        // Automatically serialise state changes back out to local storage.
+        reaction(() => {
+            return JSON.stringify({
+                teams: this.teams,
+            });
+        }, (dataToSave) => {
+            window.localStorage.setItem("midasData", dataToSave);
+            console.log("Saved");
+        });
     }
 }
 
