@@ -1,13 +1,12 @@
-import { create } from "zustand";
+import { makeAutoObservable } from "mobx";
 
 
-export interface GlobalState {
-    counter: number;
-    increment: () => void;
+class GlobalState {
+    counter: number = 0;
+
+    constructor() {
+        makeAutoObservable(this);
+    }
 }
 
-
-export const useGlobalState = create<GlobalState>()((set) => ({
-    counter: 0,
-    increment: () => set( (s) => ({ counter: s.counter + 1 }) ),
-}))
+export const globalState = new GlobalState();

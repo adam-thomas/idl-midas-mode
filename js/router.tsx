@@ -7,25 +7,12 @@ import {
     createRouter,
 } from "@tanstack/react-router";
 
-import App from "./pages/app";
-import About from "./pages/about";
+import { App } from "./pages/app";
+import { About } from "./pages/about";
 
 
 const rootRoute = createRootRoute({
-    component: () => (    
-      <>
-        <div className="p-2 flex gap-2">
-          <Link to="/" className="[&.active]:font-bold">
-            Home2
-          </Link>{' '}
-          <Link to="/about" className="[&.active]:font-bold">
-            About
-          </Link>
-        </div>
-        <hr />
-        <Outlet />
-      </>
-    ),
+    component: () => (<Outlet />),
 })
 
 const routeTree = rootRoute.addChildren([

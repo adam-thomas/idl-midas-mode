@@ -1,14 +1,15 @@
 import React from "react";
-import { useGlobalState } from "../state/state";
+import { runInAction } from "mobx";
+import { observer } from "mobx-react-lite";
+
+import { globalState } from "../state/state";
 
 
-export default function App() {
-    const { counter, increment } = useGlobalState()
-
+export const App = observer(() => {
     return (
         <div id="app">
-            <h1>Hello world {counter}</h1>
-            <button onClick={increment}>Increment</button>
+            <h1>Hello world {globalState.counter}</h1>
+            <button onClick={() => runInAction(() => globalState.counter += 1)}>Increment</button>
         </div>
     );
-}
+});
