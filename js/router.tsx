@@ -7,7 +7,7 @@ import {
     createRouter,
 } from "@tanstack/react-router";
 
-import { App } from "./pages/app";
+import { TeamCreationPage } from "./pages/team_creation";
 import { About } from "./pages/about";
 
 
@@ -19,7 +19,7 @@ const routeTree = rootRoute.addChildren([
     createRoute({
         getParentRoute: () => rootRoute,
         path: "/",
-        component: App,
+        component: TeamCreationPage,
     }),
     createRoute({
         getParentRoute: () => rootRoute,

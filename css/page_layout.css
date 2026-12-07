@@ -1,9 +1,0 @@
-#app {
-    display: flex;
-    flex-flow: column;
-    gap: 20px;
-
-    h1 {
-        color: red;
-    }
-}
