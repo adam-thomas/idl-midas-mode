@@ -14,6 +14,7 @@ export class Team {
 
 class GlobalState {
     teams: [Team, Team] = [new Team(), new Team()];
+    allTeams: Team[] = [];
 
     constructor() {
         makeAutoObservable(this);

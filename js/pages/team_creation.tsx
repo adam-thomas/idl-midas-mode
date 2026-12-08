@@ -33,6 +33,12 @@ export const TeamCreationPage = observer(() => {
             <h1>IDL Midas Mode</h1>
             <Link to="/about">About page</Link>
             
+            <ul>
+                {globalState.allTeams.map((t) => {
+                    return (<li key={t.name}>{t.name}</li>);
+                })}
+            </ul>
+            
             <div className="team-columns">
                 {globalState.teams.map(renderTeamColumn)}
             </div>

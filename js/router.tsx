@@ -9,6 +9,7 @@ import {
 
 import { TeamCreationPage } from "./pages/team_creation";
 import { About } from "./pages/about";
+import { LoadingScreen } from "./pages/loading";
 
 
 const rootRoute = createRootRoute({
@@ -19,6 +20,11 @@ const routeTree = rootRoute.addChildren([
     createRoute({
         getParentRoute: () => rootRoute,
         path: "/",
+        component: LoadingScreen,
+    }),
+    createRoute({
+        getParentRoute: () => rootRoute,
+        path: "/teams",
         component: TeamCreationPage,
     }),
     createRoute({
