@@ -34,9 +34,9 @@
     "react-dom": "^19.3.1"
   },
   "scripts": {
-    "dev": "BABEL_ENV=development webpack --config webpack.config.ts",
+    "dev": ". ./.env && BABEL_ENV=development webpack --env stratz_token=$STRATZ_TOKEN --config webpack.config.ts",
     "start": "http-server -o",
-    "build": "BABEL_ENV=production webpack --env production --config webpack.config.ts"
+    "build": "BABEL_ENV=production webpack --env stratz_token=$STRATZ_TOKEN --env production --config webpack.config.ts"
   },
   "engines": {
     "node": "26.x"

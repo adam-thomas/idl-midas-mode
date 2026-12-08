@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 
-export default (env: { production: boolean }): webpack.Configuration => {
+export default (env: { production: boolean, stratz_token: string }): webpack.Configuration => {
   return {
     entry: path.resolve(__dirname, "js/main.tsx"),
     mode: env.production ? "production" : "development",
@@ -38,6 +38,11 @@ export default (env: { production: boolean }): webpack.Configuration => {
       filename: "main.js",
       path: path.resolve(__dirname, "build"),
     },
+    plugins: [
+      new webpack.EnvironmentPlugin({
+        stratz_token: env.stratz_token,
+      })
+    ],
     watch: !env.production,
   }
 };
