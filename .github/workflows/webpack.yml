@@ -19,6 +19,8 @@ jobs:
         node-version: 26.x
 
     - name: Build
+      env:
+        STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
       run: |
         npm install
         npm run build
