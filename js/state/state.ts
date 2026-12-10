@@ -16,6 +16,8 @@ class GlobalState {
     teams: [Team, Team] = [new Team(), new Team()];
     allTeams: Team[] = [];
 
+    isLoaded: boolean = false;
+
     constructor() {
         makeAutoObservable(this);
 
@@ -36,6 +38,8 @@ class GlobalState {
             console.log("Saved");
         });
     }
+
+
 }
 
 export const globalState = new GlobalState();

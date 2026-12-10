@@ -1,3 +1,4 @@
+import { observer } from "mobx-react-lite";
 import {
     Link,
     Outlet,
@@ -7,24 +8,29 @@ import {
     createRouter,
 } from "@tanstack/react-router";
 
-import { TeamCreationPage } from "./pages/team_creation";
-import { About } from "./pages/about";
-import { LoadingScreen } from "./pages/loading";
+import { globalState } from "../state/state";
+import { TeamCreationPage } from "../pages/team_creation";
+import { About } from "../pages/about";
+import { LoadingScreen } from "./loading";
+
+
+const BaseApp = observer(() => {
+    if (!globalState.isLoaded) {
+        return <LoadingScreen />;
+    }
+
+    return <Outlet />;
+});
 
 
 const rootRoute = createRootRoute({
-    component: () => (<Outlet />),
+    component: () => (<BaseApp />),
 })
 
 const routeTree = rootRoute.addChildren([
     createRoute({
         getParentRoute: () => rootRoute,
         path: "/",
-        component: LoadingScreen,
-    }),
-    createRoute({
-        getParentRoute: () => rootRoute,
-        path: "/teams",
         component: TeamCreationPage,
     }),
     createRoute({
