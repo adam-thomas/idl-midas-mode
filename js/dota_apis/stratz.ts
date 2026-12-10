@@ -62,13 +62,13 @@ export const fetchTeamsFromStratz = async () => {
         headers: {
             "Content-Type": "application/graphql",
             "User-Agent": "STRATZ_API",
-            // TODO: Set this up in production.
             "Authorization": "Bearer " + process.env.stratz_token,
         },
     });
     const seasonData = await (await response.json()) as StratzSeasonData;
 
-    const teams: Team[] = [];
+    const teams: Record<string, Team> = {};
+
     for (const teamData of seasonData.data.league.tables.tableTeams) {
         const team = new Team();
         team.name = teamData.team.name;
@@ -76,7 +76,7 @@ export const fetchTeamsFromStratz = async () => {
             (p) => p.player.names[0]?.name || "(unknown)"
         ) as typeof team.players;
         
-        teams.push(team);
+        teams[team.name] = team;
     }
 
     return teams;

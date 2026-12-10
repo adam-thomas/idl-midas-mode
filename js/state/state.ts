@@ -3,7 +3,7 @@ import { makeAutoObservable, reaction } from "mobx";
 
 export class Team {
     name: string = "";
-    points: number = 0;
+    coins: number = 0;
     players: [string, string, string, string, string] = ["", "", "", "", ""];
 
     constructor() {
@@ -14,7 +14,7 @@ export class Team {
 
 class GlobalState {
     teams: [Team, Team] = [new Team(), new Team()];
-    allTeams: Team[] = [];
+    allTeams: Record<string, Team> = {};
 
     isLoaded: boolean = false;
 

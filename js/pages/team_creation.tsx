@@ -4,14 +4,36 @@ import { Link } from "@tanstack/react-router";
 
 import { globalState, Team } from "../state/state";
 import { runInAction } from "mobx";
+import { getRandomQuote } from "../state/thematics";
 
 
-const renderTeamColumn = (team: Team, columnIndex: number) => {
+interface ITeamColumnProps {
+    team: Team;
+}
+
+const TeamColumn = observer(({ team }: ITeamColumnProps) => {
+    const onSelectTeam = (teamName: string) => {
+        runInAction(() => {
+            team.name = teamName;
+            team.players = globalState.allTeams[teamName].players;
+        })
+    }
+
     return (
-        <div key={columnIndex} className="column">
-            <label key="name-label">Team name</label>
-            <input key="name-input" type="text" value={team.name} onChange={
-                (event) => runInAction(() => team.name = event.target.value)
+        <div className="column">
+            <label key="name-label">Team</label>
+            <select key="name-input" value={team.name} onChange={
+                (event) => onSelectTeam(event.target.value)
+            }>
+                <option key="empty" value="">Select a team</option>
+                {Object.keys(globalState.allTeams).map((teamName) => (
+                    <option key={teamName} value={teamName}>{teamName}</option>
+                ))}
+            </select>
+
+            <label key="coin-label">Current PasteCoin (<code>$PASTE</code>)</label>
+            <input key="coin-input" value={team.coins} type="number" onChange={
+                (event) => runInAction(() => team.coins = parseInt(event.target.value))
             }></input>
 
             <label key="player-label">Players</label>
@@ -24,24 +46,22 @@ const renderTeamColumn = (team: Team, columnIndex: number) => {
             })}
         </div>
     );
-};
+});
 
 
-export const TeamCreationPage = observer(() => {
+export const TeamCreationPage = () => {
     return (
         <div id="page-team-creation">
-            <h1>IDL Midas Mode</h1>
-            <Link to="/about">About page</Link>
+            <div key="top" className="top-section">
+                <h1>IDL Midas Mode</h1>
+                <p>{getRandomQuote()}</p>
+                <Link to="/about">About page</Link>
+            </div>
             
-            <ul>
-                {globalState.allTeams.map((t) => {
-                    return (<li key={t.name}>{t.name}</li>);
-                })}
-            </ul>
-            
-            <div className="team-columns">
-                {globalState.teams.map(renderTeamColumn)}
+            <div key="columns" className="team-columns">
+                <TeamColumn key="left" team={globalState.teams[0]} />
+                <TeamColumn key="right" team={globalState.teams[1]} />
             </div>
         </div>
     );
-});
+};
