@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { globalState, Team } from "../state/state";
 import { runInAction } from "mobx";
 import { getRandomQuote } from "../state/thematics";
+import { useAnimation } from "../animations/useAnimation";
 
 
 interface ITeamColumnProps {
@@ -12,7 +13,10 @@ interface ITeamColumnProps {
 }
 
 const TeamColumn = observer(({ team }: ITeamColumnProps) => {
+    const anim = useAnimation([{ms: 1500, className: "anim-flash-border"}])
+
     const onSelectTeam = (teamName: string) => {
+        anim.play();
         runInAction(() => {
             team.name = teamName;
             team.players = globalState.allTeams[teamName].players;
@@ -39,9 +43,14 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
             <label key="player-label">Players</label>
             {team.players.map((value, index) => {
                 return (
-                    <input key={"player-input-" + index} type="text" value={value} onChange={
-                        (event) => runInAction(() => team.players[index] = event.target.value)
-                    }></input>
+                    <input
+                        key={"player-input-" + index}
+                        className={anim.className}
+                        style={{animationDelay: (index * 50) + "ms"}}
+                        type="text"
+                        value={value}
+                        onChange={(event) => runInAction(() => team.players[index] = event.target.value)}
+                    />
                 );
             })}
         </div>

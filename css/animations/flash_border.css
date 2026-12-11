@@ -1,0 +1,14 @@
+
+.anim-flash-border {
+    animation: flash-border 1s ease-out 0s 1;
+}
+
+@keyframes flash-border {
+    0% {
+        border-color: red;
+    }
+
+    100% {
+        border-color: inherit;
+    }
+}
