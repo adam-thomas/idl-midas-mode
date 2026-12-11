@@ -26,7 +26,7 @@ jobs:
     - name: Move site assets into a folder
       run: |
         mkdir artifact_files
-        mv build/ index.html ./artifact_files
+        mv build/ index.html static/ ./artifact_files
 
     - name: Upload files as artifact
       id: deployment
