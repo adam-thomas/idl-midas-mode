@@ -1,6 +1,8 @@
 
 .anim-flash-border {
-    animation: flash-border 1s ease-out 0s 1;
+    animation: flash-border 1s ease-out;
+    animation-iteration-count: 1;
+    animation-delay: var(--flash-border-delay);
 }
 
 @keyframes flash-border {

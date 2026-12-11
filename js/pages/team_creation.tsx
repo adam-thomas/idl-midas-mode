@@ -13,7 +13,14 @@ interface ITeamColumnProps {
 }
 
 const TeamColumn = observer(({ team }: ITeamColumnProps) => {
-    const anim = useAnimation([{ms: 1500, className: "anim-flash-border"}])
+    const anim = useAnimation(
+        [{ms: 1500, className: "anim-flash-border"}],
+        {
+            cssVariables: {
+                "--flash-border-delay": (index: number) => `${index * 40}ms`,
+            }
+        }
+    )
 
     const onSelectTeam = (teamName: string) => {
         anim.play();
@@ -46,7 +53,7 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
                     <input
                         key={"player-input-" + index}
                         className={anim.className}
-                        style={{animationDelay: (index * 50) + "ms"}}
+                        style={anim.getCssVars(index)}
                         type="text"
                         value={value}
                         onChange={(event) => runInAction(() => team.players[index] = event.target.value)}

@@ -22,10 +22,12 @@ export const fetchTeamsFromIdl = async () => {
     const seasonData = await (await fetch(url)).json() as IDLSeasonData;
 
     const teams: Record<string, Team> = {};
+
     for (const teamData of seasonData.teams) {
         const team = new Team();
         team.name = teamData.name;
         team.players = teamData.members.map((p) => p.username) as typeof team.players;
+        
         teams[team.name] = team;
     }
 
