@@ -1,0 +1,11 @@
+Fonts to try:
+
+https://fonts.google.com/specimen/Sarabun
+https://fonts.google.com/specimen/Estedad
+https://fonts.google.com/specimen/Reddit+Sans+Condensed
+https://fonts.google.com/specimen/Rosario
+
+title font is very likely to be https://fonts.google.com/specimen/Voltaire
+
+need some massaging of The Big Word so the letters are thicker and closer together
+any SVG needs the width/height replaced with `preserveAspectRatio="none"` and it's good to go
