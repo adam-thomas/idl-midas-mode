@@ -1,0 +1,115 @@
+/*
+    Page transitions roll in and out using a "curtain" effect.
+    This can be targeted at any page; each page in the app needs
+    a `.page` class on the top-level object.
+
+    Each page must be wrapped in a <div className="page">. The
+    page class should also be accompanied by one or more layout
+    classes:
+
+      * body-page: The page has a header and a single body
+        container.
+      * two-columns: The page has a header and two half-width
+        columns below it.
+      * three-columns: The page has a header, and below that,
+        a wide middle column flanked by two smaller ones.
+    
+    These components slide out of the frame on exiting a page,
+    and back in for the next page. The background is also
+    included in the animation.
+ */
+#app {
+    position: relative;
+
+    .background-big-text, .background-colour, .page {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+    }
+
+    .page .section-top, .background-colour .panel.top {
+        width: 100%;
+        height: 15%;
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .page .section-column, .background-colour .panel {
+        width: 50%;
+        height: 85%;
+        position: absolute;
+        bottom: 0;
+
+        &.left {
+            left: 0;
+        }
+
+        &.right {
+            right: 0;
+        }
+    }
+
+    .background-colour {
+        z-index: 1;
+
+        .panel {
+            background-color: purple;
+        }
+    }
+
+    .background-big-text {
+        z-index: 10;
+        padding: 1rem;
+
+        display: flex;
+        flex-flow: column;
+        gap: 0;
+
+        &:not(.translucent) {
+            z-index: 0;
+        }
+
+        &.translucent {
+            z-index: 10;
+
+            .upper, .lower {
+                filter: invert() opacity(10%);
+            }
+        }
+
+        .upper, .lower {
+            width: 100%;
+            height: 50%;
+            background-size: 100% 100%;
+        }
+
+        .upper {
+            background-image: url("/static/PASTE.svg");
+        }
+
+        .lower {
+            background-image: url("/static/MODE.svg");
+        }
+    }
+
+    .page {
+        z-index: 100;
+        position: relative;
+
+        .section-top {
+            display: flex;
+            flex-flow: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        
+        .section-column {
+            padding: 1rem;
+        }
+    }
+}

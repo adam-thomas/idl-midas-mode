@@ -1,0 +1,158 @@
+/*
+    Page transitions roll in and out using a "curtain" effect.
+    This can be targeted at any page; each page in the app needs
+    a `.page` class on the top-level object.
+
+    Each page must be wrapped in a <div className="page">. The
+    page class should also be accompanied by one or more layout
+    classes:
+
+      * body-page: The page has a header and a single body
+        container.
+      * two-columns: The page has a header and two half-width
+        columns below it.
+      * three-columns: The page has a header, and below that,
+        a wide middle column flanked by two smaller ones.
+    
+    These components slide out of the frame on exiting a page,
+    and back in for the next page. The background is also
+    included in the animation.
+ */
+#app {
+    .page > header,
+    .page > section,
+    .background-colour .panel {
+        animation-duration: 3s;
+        animation-timing-function: ease-in;
+    }
+
+    .background-big-text, .page {
+        animation-duration: 3s;
+        animation-timing-function: ease-in-out;
+        animation-name: screenshake;
+    }
+
+    .background-colour {
+        .panel {
+            &.top {
+                animation-name: move-from-top;
+            }
+
+            &.left {
+                animation-name: move-from-left;
+            }
+
+            &.right {
+                animation-name: move-from-right;
+            }
+        }
+    }
+
+    .page {
+        .section-top {
+            animation-name: move-from-top, impact-flash-bottom;
+        }
+        
+        .section-column {
+            &.left {
+                animation-name: move-from-left, impact-flash-top-right;
+            }
+
+            &.right {
+                animation-name: move-from-right, impact-flash-top-left;
+            }
+        }
+    }
+}
+
+@keyframes move-from-top {
+    0%, 35% {
+        transform: translate(0, -100%);
+    }
+
+    80% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes move-from-left {
+    0%, 35% {
+        transform: translate(-100%, 0);
+    }
+
+    80% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes move-from-right {
+    0%, 35% {
+        transform: translate(100%, 0);
+    }
+
+    80% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes impact-flash-bottom {
+    80% {
+        box-shadow: none;
+    }
+
+    81% {
+        box-shadow: inset 0 -4rem 4rem -4rem #00000080;
+    }
+
+    100% {
+        box-shadow: none;
+    }
+}
+
+@keyframes impact-flash-top-right {
+    80% {
+        box-shadow: none;
+    }
+
+    81% {
+        box-shadow:
+            inset 0 4rem 4rem -4rem #00000080,
+            inset -4rem 0 4rem -4rem #00000080;
+    }
+
+    100% {
+        box-shadow: none;
+    }
+}
+
+@keyframes impact-flash-top-left {
+    80% {
+        box-shadow: none;
+    }
+
+    81% {
+        box-shadow:
+            inset 0 4rem 4rem -4rem #00000080,
+            inset 4rem 0 4rem -4rem #00000080;
+    }
+
+    100% {
+        box-shadow: none;
+    }
+}
+
+@keyframes screenshake {
+    80% { transform: translate(0, 0); }
+
+    81% { transform: translate(9px, 9px); }
+    82% { transform: translate(-8px, 0); }
+    83% { transform: translate(-3px, -7px); }
+    84% { transform: translate(0, 6px); }
+    85% { transform: translate(-5px, -2px); }
+    86% { transform: translate(-2px, 4px); }
+    87% { transform: translate(3px, 1px); }
+    88% { transform: translate(0, -2px); }
+    89% { transform: translate(-1px, 0); }
+
+    90% { transform: translate(0, 0); }
+}

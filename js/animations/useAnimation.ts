@@ -23,7 +23,7 @@ interface IUseAnimationOptions {
 interface IUseAnimationReturnData {
     active: boolean;
     className: string;
-    play: () => void;
+    play: (callback?: () => void) => void;
     getCssVars: (...args: any[]) => React.CSSProperties;
 }
 
@@ -58,6 +58,8 @@ export const useAnimation = (
      *       and will change to match each stage in turn, causing a re-render of
      *       the component using this hook.
      *   play - a function that can be called to play the animation from scratch.
+     *       Optionally, pass it a callback, which will be called once the animation
+     *       finishes.
      *   getCssVars - a function that takes arbitrary arguments that will be used
      *       to determine CSS variables for an object. Only useful if `cssVariables`
      *       was set; if so, call this with the arguments used in those functions
@@ -123,12 +125,15 @@ export const useAnimation = (
         }
     }, [])
 
-    const play = async () => {
+    const play = async (callback?: () => void) => {
         /**
          * Asynchronously run each stage in order. For each one, use setAnimState
          * to trigger the CSS class application, then wait for the given duration.
          * Setting the animState variables will cause a re-render of the dependent
          * components.
+         * 
+         * When the animation is finished, if a callback was supplied, call it.
+         * This supports using transitions to exit pages.
          */
         if (isPlaying.current) {
             return;
@@ -151,6 +156,10 @@ export const useAnimation = (
 
         isPlaying.current = false;
         setAnimState({ active: false, className: "" });
+
+        if (callback) {
+            callback();
+        }
     }
 
     const getCssVars = (...args: any[]): React.CSSProperties => {

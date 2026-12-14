@@ -1,5 +1,7 @@
-@import "layout.css";
+@import "core/html.css";
+@import "core/page_structure.css";
 
 @import "animations/flash_border.css";
+@import "animations/page_transition.css";
 
 @import "pages/team_creation.css";
