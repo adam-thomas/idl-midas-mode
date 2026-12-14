@@ -43,7 +43,7 @@
         .top-section, .team-columns .column {
             background: #fffffff0;
 
-            animation-duration: 2.5s;
+            animation-duration: 3s;
             animation-timing-function: ease-in;
         }
 
@@ -115,16 +115,59 @@
     0%, 35% {
         top: -15%;
     }
+
+    80% {
+        top: 0;
+        box-shadow: none;
+    }
+
+    81% {
+        box-shadow: inset 0 -30px 30px -30px #00000080;
+    }
+
+    100% {
+        box-shadow: none;
+    }
 }
 
 @keyframes curtain-close-left {
     0%, 35% {
         left: -50%;
     }
+
+    80% {
+        left: 0;
+        box-shadow: none;
+    }
+
+    81% {
+        box-shadow:
+            inset 0 4rem 4rem -4rem #00000080,
+            inset -4rem 0 4rem -4rem #00000080;
+    }
+
+    100% {
+        box-shadow: none;
+    }
 }
 
 @keyframes curtain-close-right {
     0%, 35% {
         right: -50%;
+    }
+
+    80% {
+        right: 0;
+        box-shadow: none;
+    }
+
+    81% {
+        box-shadow:
+            inset 0 4rem 4rem -4rem #00000080,
+            inset 4rem 0 4rem -4rem #00000080;
+    }
+
+    100% {
+        box-shadow: none;
     }
 }
