@@ -243,15 +243,15 @@
 @keyframes screenshake {
     80% { transform: translate(0, 0); }
 
-    82% { transform: translate(10px, 10px); }
-    84% { transform: translate(-9px, 0); }
-    86% { transform: translate(-3px, -8px); }
-    88% { transform: translate(0, 7px); }
-    90% { transform: translate(-6px, -2px); }
-    92% { transform: translate(-2px, 5px); }
-    94% { transform: translate(3px, 1px); }
-    96% { transform: translate(0, -2px); }
-    98% { transform: translate(-1px, 0); }
+    81% { transform: translate(9px, 9px); }
+    82% { transform: translate(-8px, 0); }
+    83% { transform: translate(-3px, -7px); }
+    84% { transform: translate(0, 6px); }
+    85% { transform: translate(-5px, -2px); }
+    86% { transform: translate(-2px, 4px); }
+    87% { transform: translate(3px, 1px); }
+    88% { transform: translate(0, -2px); }
+    89% { transform: translate(-1px, 0); }
 
-    100% { transform: translate(0, 0); }
+    90% { transform: translate(0, 0); }
 }
