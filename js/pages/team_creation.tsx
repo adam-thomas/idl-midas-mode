@@ -70,7 +70,18 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
 export const TeamCreationPage = () => {
     return (
         <div id="page-team-creation">
-            <div key="background" className="background">
+            <div key="big-text" className="background-big-text"> 
+                <div key="upper" className="upper" />
+                <div key="lower" className="lower" />
+            </div>
+
+            <div key="background" className="background-colour">
+                <div key="top" className="top panel" />
+                <div key="left" className="left panel" />
+                <div key="right" className="right panel" />
+            </div>
+
+            <div key="big-text-translucent" className="translucent background-big-text"> 
                 <div key="upper" className="upper" />
                 <div key="lower" className="lower" />
             </div>
