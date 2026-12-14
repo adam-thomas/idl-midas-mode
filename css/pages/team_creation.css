@@ -10,11 +10,20 @@
         position: absolute;
         top: 0;
         left: 0;
+        overflow: hidden;
     }
 
-    .content .top-section, .content .team-columns .column, .background-colour .panel {
+    .content .top-section,
+    .content .team-columns .column,
+    .background-colour .panel {
         animation-duration: 3s;
         animation-timing-function: ease-in;
+    }
+
+    .background-big-text, .content {
+        animation-duration: 3s;
+        animation-timing-function: ease-in-out;
+        animation-name: screenshake;
     }
 
     .content .top-section, .background-colour .panel.top {
@@ -38,7 +47,6 @@
         bottom: 0;
         right: 0;
     }
-
 
     .background-colour {
         z-index: 1;
@@ -102,14 +110,6 @@
     .content {
         z-index: 100;
         position: relative;
-        overflow: hidden;
-
-        .top-section, .team-columns .column {
-            /* background: #fffffff0; */
-
-            animation-duration: 3s;
-            animation-timing-function: ease-in;
-        }
 
         .top-section {
             display: flex;
@@ -238,4 +238,20 @@
     100% {
         box-shadow: none;
     }
+}
+
+@keyframes screenshake {
+    80% { transform: translate(0, 0); }
+
+    82% { transform: translate(10px, 10px); }
+    84% { transform: translate(-9px, 0); }
+    86% { transform: translate(-3px, -8px); }
+    88% { transform: translate(0, 7px); }
+    90% { transform: translate(-6px, -2px); }
+    92% { transform: translate(-2px, 5px); }
+    94% { transform: translate(3px, 1px); }
+    96% { transform: translate(0, -2px); }
+    98% { transform: translate(-1px, 0); }
+
+    100% { transform: translate(0, 0); }
 }
