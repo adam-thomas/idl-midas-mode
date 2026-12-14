@@ -27,11 +27,11 @@
         }
 
         .upper {
-            background: url("/static/PASTE.svg");
+            background-image: url("/static/PASTE.svg");
         }
 
         .lower {
-            background: url("/static/MODE.svg");
+            background-image: url("/static/MODE.svg");
         }
     }
 
