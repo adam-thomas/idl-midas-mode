@@ -16,30 +16,10 @@ import { LoadingScreen } from "./loading";
 
 const BaseApp = observer(() => {
     if (!globalState.isLoaded) {
-        return <LoadingScreen />;
+        return (<LoadingScreen />);
     }
 
-    return (
-        <>
-            <div key="big-text" className="background-big-text"> 
-                <div key="upper" className="upper" />
-                <div key="lower" className="lower" />
-            </div>
-
-            <div key="background" className="background-colour">
-                <div key="top" className="top panel" />
-                <div key="left" className="left panel" />
-                <div key="right" className="right panel" />
-            </div>
-
-            <div key="big-text-translucent" className="translucent background-big-text"> 
-                <div key="upper" className="upper" />
-                <div key="lower" className="lower" />
-            </div>
-
-            <Outlet />
-        </>
-    );
+    return (<Outlet />);
 });
 
 

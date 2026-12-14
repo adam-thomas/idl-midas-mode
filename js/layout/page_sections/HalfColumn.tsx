@@ -8,7 +8,7 @@ interface Props {
 
 export const HalfColumn = ({ side, children }: Props) => {
     return (
-        <section className={"half-size " + side + " section-column"}>
+        <section className={"half-size " + side + " column"}>
             {children}
         </section>
     );

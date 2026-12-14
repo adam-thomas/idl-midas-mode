@@ -5,10 +5,10 @@ interface Props {
     children: React.ReactNode;
 }
 
-export const Header = ({ children }: Props) => {
+export const MiddleColumn = ({ children }: Props) => {
     return (
-        <header className="section-top">
+        <section className="middle column">
             {children}
-        </header>
+        </section>
     );
 };

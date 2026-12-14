@@ -1,14 +1,12 @@
 import React from "react";
+import { runInAction } from "mobx";
 import { observer } from "mobx-react-lite";
 import { Link } from "@tanstack/react-router";
 
-import { globalState, Team } from "../state/state";
-import { runInAction } from "mobx";
-import { getRandomQuote } from "../state/thematics";
 import { useAnimation } from "../animations/useAnimation";
-import { Page, PageLayoutType } from "../layout/Page";
-import { Header } from "../layout/Header";
-import { HalfColumn } from "../layout/HalfColumn";
+import { TwoColumnPage } from "../layout";
+import { globalState, Team } from "../state/state";
+import { getRandomQuote } from "../state/thematics";
 
 
 interface ITeamColumnProps {
@@ -70,20 +68,21 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
 
 export const TeamCreationPage = () => {
     return (
-        <Page id="page-team-creation" layoutType={PageLayoutType.TWO_COLUMNS}>
-            <Header>
-                <h1>IDL Midas Mode</h1>
-                <p>{getRandomQuote()}</p>
-                <Link to="/about">About page</Link>
-            </Header>
-            
-            <HalfColumn key="left" side="left">
+        <TwoColumnPage
+            id="page-team-creation"
+            headerContent={
+                <>
+                    <h1>IDL Midas Mode</h1>
+                    <p>{getRandomQuote()}</p>
+                    <Link to="/about">About page</Link>
+                </>
+            }
+            leftColumnContent={
                 <TeamColumn team={globalState.teams[0]} />
-            </HalfColumn>
-            
-            <HalfColumn key="right" side="right">
+            }
+            rightColumnContent={
                 <TeamColumn team={globalState.teams[1]} />
-            </HalfColumn>
-        </Page>
+            }
+        />
     );
 };

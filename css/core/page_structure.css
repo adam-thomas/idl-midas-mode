@@ -18,8 +18,34 @@
     and back in for the next page. The background is also
     included in the animation.
  */
-#app {
+#app .page-wrapper {
+    width: 100%;
+    height: 100%;
     position: relative;
+
+    &.page-body {
+        .page section, .background-colour .panel:not(.top) {
+            width: 100%;
+        }
+    }
+
+    &.two-columns {
+        .page section, .background-colour .panel:not(.top) {
+            width: 50%;
+        }
+    }
+
+    &.three-columns {
+        .page section, .background-colour .panel {
+            &.left, &.right {
+                width: 20%;
+            }
+
+            &.middle {
+                width: 60%;
+            }
+        }
+    }
 
     .background-big-text, .background-colour, .page {
         width: 100%;
@@ -30,7 +56,7 @@
         overflow: hidden;
     }
 
-    .page .section-top, .background-colour .panel.top {
+    .page header, .background-colour .panel.top {
         width: 100%;
         height: 15%;
         position: absolute;
@@ -38,18 +64,21 @@
         top: 0;
     }
 
-    .page .section-column, .background-colour .panel {
-        width: 50%;
+    .page section, .background-colour .panel:not(.top) {
         height: 85%;
         position: absolute;
         bottom: 0;
 
-        &.left {
+        &.left, &.body {
             left: 0;
         }
 
         &.right {
             right: 0;
+        }
+
+        &.middle {
+            left: 20%;
         }
     }
 
@@ -100,7 +129,7 @@
         z-index: 100;
         position: relative;
 
-        .section-top {
+        header {
             display: flex;
             flex-flow: column;
             justify-content: center;
@@ -108,7 +137,7 @@
             gap: 0.2rem;
         }
         
-        .section-column {
+        section {
             padding: 1rem;
         }
     }
