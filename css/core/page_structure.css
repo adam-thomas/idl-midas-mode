@@ -1,11 +1,7 @@
 /*
-    Page transitions roll in and out using a "curtain" effect.
-    This can be targeted at any page; each page in the app needs
-    a `.page` class on the top-level object.
-
-    Each page must be wrapped in a <div className="page">. The
-    page class should also be accompanied by one or more layout
-    classes:
+    Each page must be wrapped in a <div className="page-wrapper">.
+    The page-wrapper class should also be accompanied by a layout
+    class:
 
       * body-page: The page has a header and a single body
         container.
@@ -13,10 +9,12 @@
         columns below it.
       * three-columns: The page has a header, and below that,
         a wide middle column flanked by two smaller ones.
-    
-    These components slide out of the frame on exiting a page,
-    and back in for the next page. The background is also
-    included in the animation.
+
+    Behind the page contents are a series of background elements,
+    stacked such as to enable the animated page transitions.
+    (This is documented in css/animations/page_transition.css.)
+    Fixed sizes and absolute positioning are used to enable
+    consistent transitions.
  */
 #app .page-wrapper {
     width: 100%;

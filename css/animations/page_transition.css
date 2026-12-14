@@ -1,22 +1,24 @@
 /*
     Page transitions roll in and out using a "curtain" effect.
-    This can be targeted at any page; each page in the app needs
-    a `.page` class on the top-level object.
+    The sections of each page come in and meet with a gradient
+    flash and a bit of screenshake, like a cheesy 2000s video
+    game menu. They peel apart again when the user exits the
+    page.
 
-    Each page must be wrapped in a <div className="page">. The
-    page class should also be accompanied by one or more layout
-    classes:
+    The animation also includes a colour-inversion effect on
+    the page background. We have some large text, and as the
+    background comes in behind it, it changes colour. This
+    is accomplished by duplicating the big words and separating
+    the sections of background colour from the actual page
+    contents. The z-order goes, from bottom to top:
 
-      * body-page: The page has a header and a single body
-        container.
-      * two-columns: The page has a header and two half-width
-        columns below it.
-      * three-columns: The page has a header, and below that,
-        a wide middle column flanked by two smaller ones.
-    
-    These components slide out of the frame on exiting a page,
-    and back in for the next page. The background is also
-    included in the animation.
+      * Big text (.background-big-text)
+      * Background panels (.background-colour .panel)
+      * Big text, translucent (.background-big-text .translucent)
+      * Page content (.page)
+
+    This structure is built consistently using the Page components
+    in js/layout.
  */
 #app .page-wrapper {
     .page > header,
