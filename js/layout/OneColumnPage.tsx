@@ -18,7 +18,7 @@ export const OneColumnPage = ({ id, headerContent, bodyContent }: Props) => {
             layoutType={PageLayoutType.BODY}
             headerContent={headerContent}
             pageSectionBackgroundPanels={[
-                (<BackgroundPanel placement="body" />),
+                (<BackgroundPanel key="body" placement="body" />),
             ]}
             pageSections={[
                 (<PageBody>{bodyContent}</PageBody>),

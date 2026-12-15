@@ -1,9 +1,9 @@
 import React from "react";
 import { runInAction } from "mobx";
 import { observer } from "mobx-react-lite";
-import { Link } from "@tanstack/react-router";
 
 import { useAnimation } from "../animations/useAnimation";
+import { Link } from "../app_shell/page_transitions";
 import { TwoColumnPage } from "../layout";
 import { globalState, Team } from "../state/state";
 import { getRandomQuote } from "../state/thematics";

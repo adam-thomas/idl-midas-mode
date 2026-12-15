@@ -18,8 +18,8 @@ export const TwoColumnPage = ({ id, headerContent, leftColumnContent, rightColum
             layoutType={PageLayoutType.TWO_COLUMNS}
             headerContent={headerContent}
             pageSectionBackgroundPanels={[
-                (<BackgroundPanel placement="left" />),
-                (<BackgroundPanel placement="right" />),
+                (<BackgroundPanel key="left" placement="left" />),
+                (<BackgroundPanel key="right" placement="right" />),
             ]}
             pageSections={[
                 (<HalfColumn key="left" side="left">{leftColumnContent}</HalfColumn>),

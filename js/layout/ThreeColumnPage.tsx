@@ -26,9 +26,9 @@ export const ThreeColumnPage = ({
             layoutType={PageLayoutType.THREE_COLUMNS}
             headerContent={headerContent}
             pageSectionBackgroundPanels={[
-                (<BackgroundPanel placement="left" />),
-                (<BackgroundPanel placement="middle" />),
-                (<BackgroundPanel placement="right" />),
+                (<BackgroundPanel key="left" placement="left" />),
+                (<BackgroundPanel key="middle" placement="middle" />),
+                (<BackgroundPanel key="right" placement="right" />),
             ]}
             pageSections={[
                 (<SmallEdgeColumn key="left" side="left">{leftColumnContent}</SmallEdgeColumn>),

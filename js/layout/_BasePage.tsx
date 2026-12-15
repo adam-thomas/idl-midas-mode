@@ -1,6 +1,8 @@
 import React from "react";
 import { Header } from "./page_sections/Header";
 import { BackgroundPanel } from "./page_sections/BackgroundPanel";
+import { PageTransitionContext } from "../app_shell/page_transitions";
+import { useAnimation } from "../animations/useAnimation";
 
 
 export enum PageLayoutType {
@@ -18,8 +20,18 @@ interface Props {
 }
 
 export const BasePage = ({ id, layoutType, pageSectionBackgroundPanels, headerContent, pageSections }: Props) => {
+    const pageEntryAnimation = useAnimation(
+        [{ ms: 500, className: "entering" }],
+        { startImmediately: true },
+    )
+    const pageExitAnimation = useAnimation(
+        [{ ms: 1000, className: "exiting" }],
+    )
+
+    const className = `${pageEntryAnimation.className || pageExitAnimation.className} ${layoutType} page-wrapper`
+
     return (
-        <div className={layoutType + " page-wrapper"}>
+        <div className={className}>
             <div key="big-text" className="background-big-text"> 
                 <div key="upper" className="upper" />
                 <div key="lower" className="lower" />
@@ -35,10 +47,15 @@ export const BasePage = ({ id, layoutType, pageSectionBackgroundPanels, headerCo
                 <div key="lower" className="lower" />
             </div>
 
-            <div id={id} className={layoutType + " page"}>
-                <Header>{headerContent}</Header>
-                {pageSections}
-            </div>
-        </>
+            <PageTransitionContext value={{
+                navigating: pageExitAnimation.active,
+                startNavigating: pageExitAnimation.play,
+            }}>
+                <div id={id} className={layoutType + " page"}>
+                    <Header>{headerContent}</Header>
+                    {pageSections}
+                </div>
+            </PageTransitionContext>
+        </div>
     );
 };

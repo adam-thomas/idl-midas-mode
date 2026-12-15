@@ -20,10 +20,11 @@ interface IUseAnimationOptions {
     cssVariables?: Record<string, (...args: any[]) => string>;
 }
 
+export type playAnimationFunc = (callback?: () => void) => Promise<void>;
 interface IUseAnimationReturnData {
     active: boolean;
     className: string;
-    play: (callback?: () => void) => void;
+    play: playAnimationFunc;
     getCssVars: (...args: any[]) => React.CSSProperties;
 }
 
@@ -107,9 +108,13 @@ export const useAnimation = (
      *   }/>
      * 
      */
+    const startingClass = (startImmediately && stages[0])
+        ? (stages[0].className || "")
+        : "";
+
     const [animState, setAnimState] = useState({
         active: !!startImmediately,
-        className: "",
+        className: startingClass,
     })
 
     // Use an internal ref to track whether an animation is already underway.
@@ -158,7 +163,7 @@ export const useAnimation = (
         setAnimState({ active: false, className: "" });
 
         if (callback) {
-            callback();
+            return callback();
         }
     }
 

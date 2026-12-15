@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
-import { Link } from "@tanstack/react-router";
 
+import { Link } from "../app_shell/page_transitions";
 import { OneColumnPage } from "../layout";
 import { globalState } from "../state/state";
 import { getRandomQuote } from "../state/thematics";

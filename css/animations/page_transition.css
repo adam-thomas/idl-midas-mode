@@ -21,20 +21,58 @@
     in js/layout.
  */
 #app .page-wrapper {
+    &.entering {
+        /*
+            Set starting positions for each element that mirror the starting points
+            of the entry animations, to prevent visual flickers when opening a page.
+            This is applied briefly, long enough for the page load to complete and the
+            actual entry animation to begin, which overwrites these values.
+        */
+        .page section, .background-colour .panel {
+            &.left {
+                transform: translate(-100%, 0);
+            }
+    
+            &.body, .middle {
+                transform: translate(0, 100%);
+            }
+    
+            &.right {
+                transform: translate(100%, 0);
+            }
+        }
+    
+        .page header, .background-colour .panel.top {
+            transform: translate(0, -100%);
+        }
+    }
+
+    /*
+        Entry animation. This takes 3 seconds in total. It involves a brief pause
+        to show the big text, then the page containers slide in from different
+        directions, meeting with an impact flash and some screenshake.
+
+        We don't tie this directly to the .entering class. Timing differences
+        between the CSS animation and the JS/React update can cause flickers
+        back to the starting state. Instead, .entering is applied briefly to
+        set the transforms on page load.
+    */
     .page > header,
     .page > section,
     .background-colour .panel {
         animation-duration: 3s;
         animation-timing-function: ease-in;
+        animation-delay: 0s;
     }
 
     .background-big-text, .page {
         animation-duration: 3s;
         animation-timing-function: ease-in-out;
         animation-name: screenshake;
+        animation-delay: 0s;
     }
-
-    .background-colour {
+    
+    .background-colour .panel {
         &.top {
             animation-name: move-from-top;
         }
@@ -75,14 +113,49 @@
             }
         }
     }
+
+    /*
+        Exit animation. This plays a slide similar to the entry animation
+        but in reverse. The screenshake, impact effect, and initial pause
+        are all skipped.
+    */
+    &.exiting {
+        .page > header,
+        .page > section,
+        .background-colour .panel {
+            animation-duration: 1s;
+            animation-timing-function: ease-in;
+        }
+
+        .page section, .background-colour .panel {
+            &.left {
+                animation-name: exit-to-left;
+            }
+
+            &.body, .middle {
+                animation-name: exit-to-bottom;
+            }
+
+            &.right {
+                animation-name: exit-to-right;
+            }
+        }
+
+        .page header, .background-colour .panel.top {
+            animation-name: exit-to-top;
+        }
+    }
 }
 
+/*
+    Keyframe definitions for the entry animation.
+*/
 @keyframes move-from-top {
     0%, 35% {
         transform: translate(0, -100%);
     }
 
-    80% {
+    80%, 100% {
         transform: translate(0, 0);
     }
 }
@@ -92,7 +165,7 @@
         transform: translate(-100%, 0);
     }
 
-    80% {
+    80%, 100% {
         transform: translate(0, 0);
     }
 }
@@ -102,7 +175,7 @@
         transform: translate(0, 100%);
     }
 
-    80% {
+    80%, 100% {
         transform: translate(0, 0);
     }
 }
@@ -112,7 +185,7 @@
         transform: translate(100%, 0);
     }
 
-    80% {
+    80%, 100% {
         transform: translate(0, 0);
     }
 }
@@ -191,4 +264,32 @@
     89% { transform: translate(-1px, 0); }
 
     90% { transform: translate(0, 0); }
+}
+
+
+/*
+    Keyframe definitions for the exit animation.
+*/
+@keyframes exit-to-top {
+    100% {
+        transform: translate(0, -100%);
+    }
+}
+
+@keyframes exit-to-left {
+    100% {
+        transform: translate(-100%, 0);
+    }
+}
+
+@keyframes exit-to-bottom {
+    100% {
+        transform: translate(0, 100%);
+    }
+}
+
+@keyframes exit-to-right {
+    100% {
+        transform: translate(100%, 0);
+    }
 }
