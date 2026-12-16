@@ -9,7 +9,9 @@ interface Props {
 export const SmallEdgeColumn = ({ side, children }: Props) => {
     return (
         <section className={"small-size " + side + " column"}>
-            {children}
+            <div className="contents">
+                {children}
+            </div>
         </section>
     );
 };

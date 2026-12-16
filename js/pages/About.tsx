@@ -17,7 +17,7 @@ export const About = observer(() => {
                 <>
                     <h1>IDL Midas Mode</h1>
                     <p>{getRandomQuote()}</p>
-                    <Link to="/">Back</Link>
+                    <Link to="/" className="button">Back</Link>
                 </>
             }
             bodyContent={

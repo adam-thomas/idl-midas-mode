@@ -7,7 +7,7 @@
 
 @keyframes flash-border {
     0% {
-        border-color: red;
+        border-color: var(--splash);
     }
 
     100% {

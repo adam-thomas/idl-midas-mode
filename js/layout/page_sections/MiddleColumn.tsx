@@ -8,7 +8,9 @@ interface Props {
 export const MiddleColumn = ({ children }: Props) => {
     return (
         <section className="middle column">
-            {children}
+            <div className="contents">
+                {children}
+            </div>
         </section>
     );
 };

@@ -84,7 +84,25 @@
         z-index: 1;
 
         .panel {
-            background-color: purple;
+            background-color: var(--background);
+            background-image: var(--background-smudges);
+            background-size: 100vw 100vh;
+
+            &.top {
+                background-position: center top;
+            }
+
+            &.left {
+                background-position: left bottom;
+            }
+
+            &.right {
+                background-position: right bottom;
+            }
+
+            &.middle, &.body {
+                background-position: center bottom;
+            }
         }
     }
 
@@ -98,13 +116,24 @@
 
         &:not(.translucent) {
             z-index: 0;
+            background-color: var(--text);
+
+            /* 
+                TODO: Use a filter, recolour the SVG, or embed the SVG itself,
+                in order to customise the colours for both this and the translucent
+                version.
+             */
+            /* path {
+                stroke: var(--background);
+                fill: var(--background-panel);
+            } */
         }
 
         &.translucent {
             z-index: 10;
 
             .upper, .lower {
-                filter: invert() opacity(10%);
+                filter: invert() opacity(2%);
             }
         }
 

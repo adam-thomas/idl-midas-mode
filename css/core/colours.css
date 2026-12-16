@@ -1,0 +1,22 @@
+:root {
+    --background: #04000a;
+    --background-panel: #04000a50;
+    --background-input: radial-gradient(50% 250% at 40% 50%, #04000a, #0a001a);
+
+    --text: #e7e2ee;
+    --text-muted: #9d86bb;
+
+    --border-section: #6f6382;
+    --border-bright: #a31aff;
+    
+    --splash: #ea8c2f;
+    --splash-dark: #845f15;
+
+    --button: #004c00;
+
+    --background-smudges: 
+        radial-gradient(30% 110% at 0%, #004c0024, #004c0016 55%, #0000),
+        radial-gradient(45% 120% at 82% 40%, #961e1e1d, #961e1e10 55%, #0000),
+        radial-gradient(40% 35% at 53% 90%, #845f1520, #845f1512 55%, #0000),
+        radial-gradient(20% 35% at 48% 15%, #02000850, #02000838 55%, #0000);
+}

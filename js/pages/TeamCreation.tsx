@@ -32,7 +32,7 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
     }
 
     return (
-        <div className="column-contents">
+        <>
             <label key="name-label">Team</label>
             <select key="name-input" value={team.name} onChange={
                 (event) => onSelectTeam(event.target.value)
@@ -61,7 +61,7 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
                     />
                 );
             })}
-        </div>
+        </>
     );
 });
 
@@ -74,7 +74,7 @@ export const TeamCreationPage = () => {
                 <>
                     <h1>IDL Midas Mode</h1>
                     <p>{getRandomQuote()}</p>
-                    <Link to="/about">About page</Link>
+                    <Link to="/about" className="button">About page</Link>
                 </>
             }
             leftColumnContent={

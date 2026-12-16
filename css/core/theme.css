@@ -1,0 +1,75 @@
+body {
+    font-size: 20px;
+
+    &, input, select, button {
+        font-family: "Rosario", sans-serif;
+        color: var(--text);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: "Voltaire", serif;
+        color: var(--splash);
+    }
+
+    input, select {
+        background: var(--background-input);
+        border: 2px solid var(--border-section);
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 16px;
+
+        &:focus {
+            outline: none;
+            border-color: var(--border-bright);
+        }
+    }
+
+    label {
+        color: var(--splash);
+        font-weight: bold;
+    }
+
+    select {
+        cursor: pointer;
+    }
+
+    button, a.button {
+        display: block;
+        cursor: pointer;
+
+        background-color: var(--button);
+        border: 2px solid var(--button);
+        padding: 8px;
+        border-radius: 8px;
+
+        font-size: 24px;
+        text-decoration: none;
+
+        transition: border-color 0.2s;
+
+        &:hover, &:active {
+            border-color: var(--text);
+            text-decoration: none;
+        }
+
+        &:visited {
+            color: var(--text);
+        }
+    }
+
+    section .contents {
+        width: 100%;
+        height: 100%;
+
+        border: 1px solid var(--border-section);
+        border-radius: 2rem;
+        background-color: var(--background-panel);
+        box-shadow: inset 0 0 0.5rem 0 var(--border-section);
+
+        display: flex;
+        flex-flow: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+}

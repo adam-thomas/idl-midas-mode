@@ -8,7 +8,9 @@ interface Props {
 export const PageBody = ({ children }: Props) => {
     return (
         <section className="body">
-            {children}
+            <div className="contents">
+                {children}
+            </div>
         </section>
     );
 };
