@@ -166,6 +166,14 @@
         
         section {
             padding: 1rem;
+
+            &.left {
+                padding-left: 2rem;
+            }
+
+            &.right {
+                padding-right: 2rem;
+            }
         }
     }
 }

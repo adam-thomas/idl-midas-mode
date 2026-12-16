@@ -43,7 +43,7 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
                 ))}
             </select>
 
-            <label key="coin-label">Current PasteCoin (<code>$PASTE</code>)</label>
+            <label key="coin-label">Current PasteCoin</label>
             <input key="coin-input" value={team.coins} type="number" onChange={
                 (event) => runInAction(() => team.coins = parseInt(event.target.value))
             }></input>

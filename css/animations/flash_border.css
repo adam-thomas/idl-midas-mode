@@ -9,8 +9,4 @@
     0% {
         border-color: var(--splash);
     }
-
-    100% {
-        border-color: inherit;
-    }
 }
