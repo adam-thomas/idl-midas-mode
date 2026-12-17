@@ -1,5 +1,9 @@
 #page-team-creation {
     section .contents {
+        label, select, input {
+            height: 46px;
+        }
+
         label {
             margin-top: 1rem;
         }

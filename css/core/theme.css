@@ -1,6 +1,6 @@
 body {
-    font-size: 1.1rem;
-    font-family: "Sarabun", sans-serif;
+    font-size: 1rem;
+    font-family: "Estedad", sans-serif;
     color: var(--text);
 
     input, select, button {
@@ -13,16 +13,25 @@ body {
         color: var(--splash);
     }
 
+    label, input, select {
+        height: 3rem;
+
+    }
+
     input, select {
-        padding: 0.375rem;
+        height: 3rem;
+        padding: 0.4rem;
         font-size: 1.2rem;
         background: transparent;
 
         /* Add an invisible border to support the flash animation. */
         border: 2px solid transparent;
-        /* border-bottom-color: var(--border-bright); */
 
         transition: background 0.2s;
+
+        display: flex;
+        flex-flow: row;
+        align-items: center;
 
         &:hover, &:focus {
             background: var(--background-active-input);
@@ -37,11 +46,19 @@ body {
     label {
         color: var(--splash);
         text-transform: uppercase;
-        font-weight: 200;
+
+        height: 3rem;
+        padding: 0.4rem;
+        font-size: 1.4rem;
     }
 
     select {
         cursor: pointer;
+
+        option {
+            background-color: var(--background);
+            border: 1px solid red;
+        }
     }
 
     button, a.button {
