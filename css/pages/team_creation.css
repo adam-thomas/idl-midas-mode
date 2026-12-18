@@ -13,7 +13,28 @@
                 width: 65%;
             }
 
-            .player-inputs {                
+            &.coin {
+                position: relative;
+
+                input {
+                    z-index: 1;
+                }
+
+                span.currency-label {
+                    z-index: 10;
+                    position: absolute;
+                    right: 2rem;
+                    
+                    /*
+                        Visually vertically centre the all-caps text by positioning it 
+                        just below the centre line.
+                    */
+                    top: 50%;
+                    transform: translate(0, -45%);
+                }
+            }
+
+            &.players .player-inputs {                
                 display: flex;
                 flex-flow: column;
                 gap: 0.5rem;

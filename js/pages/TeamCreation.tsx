@@ -45,14 +45,15 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
                 </select>
             </ContentPanel>
 
-            <ContentPanel layout="row" key="coin">
+            <ContentPanel layout="row" className="coin" key="coin">
                 <label>PasteCoin</label>
                 <input value={team.coins} type="number" onChange={
                     (event) => runInAction(() => team.coins = parseInt(event.target.value))
                 }></input>
+                <span className="currency-label">$PASTE</span>
             </ContentPanel>
 
-            <ContentPanel layout="row" key="players">
+            <ContentPanel layout="row" className="players" key="players">
                 <label>Players</label>
                 <div className="player-inputs">
                     {team.players.map((value, index) => {

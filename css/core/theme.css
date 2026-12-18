@@ -49,6 +49,7 @@ body {
 
     input, select {
         font-size: 1.2rem;
+        padding-top: 2px; /* Makes the text look more centred */
 
         background: transparent;
         transition: background 0.2s;
@@ -62,6 +63,15 @@ body {
 
         &:focus {
             outline: none;
+        }
+
+        &[type=number] {
+            appearance: none;
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+            }
         }
     }
 

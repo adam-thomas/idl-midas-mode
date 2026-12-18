@@ -1,7 +1,7 @@
 :root {
     --background: #04000a;
     --background-panel: #31283e50;
-    --background-panel-active: #20123690;
+    --background-panel-active: #2f1d4990;
     --background-active-input:
         radial-gradient(50% 250% at 0% 30%, #a31aff40, #0000),
         radial-gradient(70% 250% at 100% 80%, #a31aff40, #0000);
