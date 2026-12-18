@@ -4,7 +4,7 @@ import { observer } from "mobx-react-lite";
 
 import { useAnimation } from "../animations/useAnimation";
 import { Link } from "../app_shell/page_transitions";
-import { TwoColumnPage } from "../layout";
+import { ContentPanel, TwoColumnPage } from "../layout";
 import { globalState, Team } from "../state/state";
 import { getRandomQuote } from "../state/thematics";
 
@@ -33,7 +33,7 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
 
     return (
         <>
-            <div key="team" className="row">
+            <ContentPanel layout="row" key="team">
                 <label>Team</label>
                 <select value={team.name} onChange={
                     (event) => onSelectTeam(event.target.value)
@@ -43,16 +43,16 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
                         <option key={teamName} value={teamName}>{teamName}</option>
                     ))}
                 </select>
-            </div>
+            </ContentPanel>
 
-            <div key="coin" className="row">
-                <label>Current PasteCoin</label>
+            <ContentPanel layout="row" key="coin">
+                <label>PasteCoin</label>
                 <input value={team.coins} type="number" onChange={
                     (event) => runInAction(() => team.coins = parseInt(event.target.value))
                 }></input>
-            </div>
+            </ContentPanel>
 
-            <div key="players" className="row">
+            <ContentPanel layout="row" key="players">
                 <label>Players</label>
                 <div className="player-inputs">
                     {team.players.map((value, index) => {
@@ -68,7 +68,7 @@ const TeamColumn = observer(({ team }: ITeamColumnProps) => {
                         );
                     })}
                 </div>
-            </div>
+            </ContentPanel>
         </>
     );
 });
@@ -78,13 +78,8 @@ export const TeamCreationPage = () => {
     return (
         <TwoColumnPage
             id="page-team-creation"
-            headerContent={
-                <>
-                    <h1>IDL Midas Mode</h1>
-                    <p>{getRandomQuote()}</p>
-                    <Link to="/about" className="button">About page</Link>
-                </>
-            }
+            title="SELECT TEAMS"
+            headerQuote="Ten early adopters will gain IDL DAO membership and the opportunity to vote for the next admin"
             leftColumnContent={
                 <TeamColumn team={globalState.teams[0]} />
             }

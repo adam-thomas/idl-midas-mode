@@ -6,17 +6,19 @@ import { BackgroundPanel } from "./page_sections/BackgroundPanel";
 
 interface Props {
     id: string,
-    headerContent: React.ReactNode;
+    title: string;
+    headerQuote: string;
     leftColumnContent: React.ReactNode;
     rightColumnContent: React.ReactNode;
 }
 
-export const TwoColumnPage = ({ id, headerContent, leftColumnContent, rightColumnContent }: Props) => {
+export const TwoColumnPage = ({ id, title, headerQuote, leftColumnContent, rightColumnContent }: Props) => {
     return (
         <BasePage
             id={id}
             layoutType={PageLayoutType.TWO_COLUMNS}
-            headerContent={headerContent}
+            title={title}
+            headerQuote={headerQuote}
             pageSectionBackgroundPanels={[
                 (<BackgroundPanel key="left" placement="left" />),
                 (<BackgroundPanel key="right" placement="right" />),

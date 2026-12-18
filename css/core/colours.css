@@ -1,6 +1,7 @@
 :root {
     --background: #04000a;
-    --background-panel: #04000a50;
+    --background-panel: #31283e50;
+    --background-panel-active: #20123690;
     --background-active-input:
         radial-gradient(50% 250% at 0% 30%, #a31aff40, #0000),
         radial-gradient(70% 250% at 100% 80%, #a31aff40, #0000);
@@ -15,6 +16,7 @@
 
     --border-section: #6f6382;
     --border-intense: #2d0070;
+    --border-panel: #004c00;
     
     --splash: #ea8c2f;
     --splash-dark: #845f15;
@@ -22,4 +24,9 @@
     --button: #004c00;
 
     --impact-flash: #ea8c2f80;
+
+    --title-gradient:
+        radial-gradient(30% 80% at 7% 90%, #ffffff40, #0000),
+        radial-gradient(40% 70% at 97% 8%, #ffffff40, #0000),
+        linear-gradient(to bottom, var(--splash), var(--splash) 50%, var(--splash-dark));
 }

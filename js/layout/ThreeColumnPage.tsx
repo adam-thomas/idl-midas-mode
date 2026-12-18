@@ -7,7 +7,8 @@ import { BackgroundPanel } from "./page_sections/BackgroundPanel";
 
 interface Props {
     id: string,
-    headerContent: React.ReactNode;
+    title: string;
+    headerQuote: string;
     leftColumnContent: React.ReactNode;
     middleColumnContent: React.ReactNode;
     rightColumnContent: React.ReactNode;
@@ -15,7 +16,8 @@ interface Props {
 
 export const ThreeColumnPage = ({
     id,
-    headerContent,
+    title,
+    headerQuote,
     leftColumnContent,
     middleColumnContent,
     rightColumnContent,
@@ -24,7 +26,8 @@ export const ThreeColumnPage = ({
         <BasePage
             id={id}
             layoutType={PageLayoutType.THREE_COLUMNS}
-            headerContent={headerContent}
+            title={title}
+            headerQuote={headerQuote}
             pageSectionBackgroundPanels={[
                 (<BackgroundPanel key="left" placement="left" />),
                 (<BackgroundPanel key="middle" placement="middle" />),

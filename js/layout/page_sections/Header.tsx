@@ -2,13 +2,15 @@ import React from "react";
 
 
 interface Props {
-    children: React.ReactNode;
+    title: string;
+    quote: string;
 }
 
-export const Header = ({ children }: Props) => {
+export const Header = ({ title, quote }: Props) => {
     return (
         <header>
-            {children}
+            <h1>{title}</h1>
+            <p className="quote">{quote}</p>
         </header>
     );
 };

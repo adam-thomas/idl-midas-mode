@@ -1,37 +1,59 @@
 body {
     font-size: 1rem;
-    font-family: "Estedad", sans-serif;
-    color: var(--text);
 
-    input, select, button {
+    &, input, select, button, a, h4, h5, h6 {
         font-family: "Estedad", sans-serif;
         color: var(--text);
     }
-
-    h1, h2, h3, h4, h5, h6 {
+    
+    h1, h2, h3 {
         font-family: "Voltaire", serif;
         color: var(--splash);
+    }
+
+    .page header {
+        white-space: nowrap;
+
+        h1 {
+            font-family: "Gasoek One", serif;
+            font-size: 7rem;
+            font-weight: 400;
+            letter-spacing: 0.5rem;
+            text-transform: uppercase;
+            
+            background: var(--title-gradient);
+            background-clip: text;
+            color: transparent;
+            
+            line-height: 0.9;
+        }
+
+        p.quote {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+        }
     }
 
     label, input, select {
         height: 3rem;
 
-    }
-
-    input, select {
-        height: 3rem;
-        padding: 0.4rem;
-        font-size: 1.2rem;
-        background: transparent;
-
         /* Add an invisible border to support the flash animation. */
         border: 2px solid transparent;
-
-        transition: background 0.2s;
+        padding: 0 0.75rem;
 
         display: flex;
         flex-flow: row;
         align-items: center;
+    }
+
+    input, select {
+        font-size: 1.2rem;
+
+        background: transparent;
+        transition: background 0.2s;
+
+        /* Minor top padding for better vertical centering on the font. */
 
         &:hover, &:focus {
             background: var(--background-active-input);
@@ -44,12 +66,10 @@ body {
     }
 
     label {
-        color: var(--splash);
-        text-transform: uppercase;
-
-        height: 3rem;
-        padding: 0.4rem;
         font-size: 1.4rem;
+        font-family: "Montserrat", sans-serif;
+        text-transform: uppercase;
+        color: var(--splash);
     }
 
     select {
@@ -61,27 +81,35 @@ body {
         }
     }
 
+    a {
+        &, &:hover, &:active, &:visited {
+            color: var(--text);
+        }
+    }
+
     button, a.button {
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        text-decoration: none;
+
         display: block;
         cursor: pointer;
 
         background-color: var(--button);
         border: 2px solid var(--button);
-        padding: 0.5rem;
+        padding: 0.5rem 1rem;
         border-radius: 0.5rem;
-
-        font-size: 1.5rem;
-        text-decoration: none;
 
         transition: border-color 0.2s;
 
         &:hover, &:active {
             border-color: var(--text);
-            text-decoration: none;
         }
+    }
 
-        &:visited {
-            color: var(--text);
+    a:not(.button) {
+        &:not(:hover) {
+            text-decoration: none;
         }
     }
 
@@ -89,15 +117,42 @@ body {
         width: 100%;
         height: 100%;
 
-        border: 1px solid var(--border-section);
+        /* border: 1px solid var(--border-section);
         border-radius: 2rem;
         background-color: var(--background-panel);
-        box-shadow: inset 0 0 0.5rem 0 var(--border-section);
+        box-shadow: inset 0 0 0.5rem 0 var(--border-section); */
 
         display: flex;
         flex-flow: column;
         align-items: center;
         justify-content: center;
         gap: 1rem;
+
+        .panel {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            background-color: var(--background-panel);
+            
+            border-left: 2px solid var(--button);
+
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            
+            transition: box-shadow 0.2s, background-color 0.2s;
+
+            &:hover {
+                background-color: var(--background-panel-active);
+                box-shadow: inset 2.5rem 0 2.5rem -2.5rem var(--button);
+            }
+
+            &.row {
+                flex-flow: row;
+            }
+
+            &.column {
+                flex-flow: column;
+            }
+        }
     }
 }

@@ -1,11 +1,27 @@
 #page-team-creation {
     section .contents {
-        label, select, input {
-            height: 46px;
-        }
+        gap: 2rem;
 
-        label {
-            margin-top: 1rem;
+        .panel.row {
+            max-width: 40rem;
+
+            label {
+                width: 35%;
+            }
+
+            & > input, & > select, .player-inputs {
+                width: 65%;
+            }
+
+            .player-inputs {                
+                display: flex;
+                flex-flow: column;
+                gap: 0.5rem;
+
+                input {
+                    width: 100%;
+                }
+            }
         }
     }
 }

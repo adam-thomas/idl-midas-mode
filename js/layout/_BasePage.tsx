@@ -14,14 +14,18 @@ export enum PageLayoutType {
 interface Props {
     id: string,
     layoutType: PageLayoutType,
-    headerContent: React.ReactNode;
+    title: string;
+    headerQuote: string;
     pageSectionBackgroundPanels: React.ReactNode[];
     pageSections: React.ReactNode[];
 }
 
-export const BasePage = ({ id, layoutType, pageSectionBackgroundPanels, headerContent, pageSections }: Props) => {
+export const BasePage = ({ id, layoutType, title, headerQuote, pageSectionBackgroundPanels, pageSections }: Props) => {
     const pageEntryAnimation = useAnimation(
-        [{ ms: 500, className: "entering" }],
+        [
+            { ms: 500, className: "start-state entering" },
+            { ms: 2700, className: "entering" },
+        ],
         { startImmediately: true },
     )
     const pageExitAnimation = useAnimation(
@@ -52,7 +56,7 @@ export const BasePage = ({ id, layoutType, pageSectionBackgroundPanels, headerCo
                 startNavigating: pageExitAnimation.play,
             }}>
                 <div id={id} className={layoutType + " page"}>
-                    <Header>{headerContent}</Header>
+                    <Header title={title} quote={headerQuote} />
                     {pageSections}
                 </div>
             </PageTransitionContext>

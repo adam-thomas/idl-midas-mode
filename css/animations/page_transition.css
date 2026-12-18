@@ -22,94 +22,96 @@
  */
 #app .page-wrapper {
     &.entering {
+        &.start-state {
+            /*
+                Set starting positions for each element that mirror the starting points
+                of the entry animations, to prevent visual flickers when opening a page.
+                This is applied briefly, long enough for the page load to complete and the
+                actual entry animation to begin, which overwrites these values.
+            */
+            .page section, .background-colour .panel {
+                &.left {
+                    transform: translate(-100%, 0);
+                }
+        
+                &.body, .middle {
+                    transform: translate(0, 100%);
+                }
+        
+                &.right {
+                    transform: translate(100%, 0);
+                }
+            }
+        
+            .page header, .background-colour .panel.top {
+                transform: translate(0, -100%);
+            }
+        }
+
         /*
-            Set starting positions for each element that mirror the starting points
-            of the entry animations, to prevent visual flickers when opening a page.
-            This is applied briefly, long enough for the page load to complete and the
-            actual entry animation to begin, which overwrites these values.
+            Entry animation. This takes 3 seconds in total. It involves a brief pause
+            to show the big text, then the page containers slide in from different
+            directions, meeting with an impact flash and some screenshake.
+
+            We don't tie this directly to the .entering class. Timing differences
+            between the CSS animation and the JS/React update can cause flickers
+            back to the starting state. Instead, .entering is applied briefly to
+            set the transforms on page load.
         */
-        .page section, .background-colour .panel {
-            &.left {
-                transform: translate(-100%, 0);
-            }
-    
-            &.body, .middle {
-                transform: translate(0, 100%);
-            }
-    
-            &.right {
-                transform: translate(100%, 0);
-            }
-        }
-    
-        .page header, .background-colour .panel.top {
-            transform: translate(0, -100%);
-        }
-    }
-
-    /*
-        Entry animation. This takes 3 seconds in total. It involves a brief pause
-        to show the big text, then the page containers slide in from different
-        directions, meeting with an impact flash and some screenshake.
-
-        We don't tie this directly to the .entering class. Timing differences
-        between the CSS animation and the JS/React update can cause flickers
-        back to the starting state. Instead, .entering is applied briefly to
-        set the transforms on page load.
-    */
-    .page > header,
-    .page > section,
-    .background-colour .panel {
-        animation-duration: 3s;
-        animation-timing-function: ease-in;
-        animation-delay: 0s;
-    }
-
-    .background-big-text, .page {
-        animation-duration: 3s;
-        animation-timing-function: ease-in-out;
-        animation-name: screenshake;
-        animation-delay: 0s;
-    }
-    
-    .background-colour .panel {
-        &.top {
-            animation-name: move-from-top;
+        .page > header,
+        .page > section,
+        .background-colour .panel {
+            animation-duration: 3s;
+            animation-timing-function: ease-in;
+            animation-delay: 0s;
         }
 
-        &.left {
-            animation-name: move-from-left;
-        }
-
-        &.body, .middle {
-            animation-name: move-from-bottom;
-        }
-
-        &.right {
-            animation-name: move-from-right;
-        }
-    }
-
-    .page {
-        header {
-            animation-name: move-from-top, impact-flash-bottom;
+        .background-big-text, .page {
+            animation-duration: 3s;
+            animation-timing-function: ease-in-out;
+            animation-name: screenshake;
+            animation-delay: 0s;
         }
         
-        section {
-            &.body {
-                animation-name: move-from-bottom, impact-flash-top;
+        .background-colour .panel {
+            &.top {
+                animation-name: move-from-top;
             }
 
             &.left {
-                animation-name: move-from-left, impact-flash-top-right;
+                animation-name: move-from-left;
             }
 
-            &.middle {
-                animation-name: move-from-left, impact-flash-top-right, impact-flash-top-left;
+            &.body, .middle {
+                animation-name: move-from-bottom;
             }
 
             &.right {
-                animation-name: move-from-right, impact-flash-top-left;
+                animation-name: move-from-right;
+            }
+        }
+
+        .page {
+            header {
+                animation-name: move-from-top, impact-flash-bottom;
+            }
+            
+            section {
+                &.body {
+                    animation-name: move-from-bottom, impact-flash-top;
+                }
+
+                &.left {
+                    animation-name: move-from-left, impact-flash-top-right;
+                }
+
+                &.middle {
+                    animation-name: move-from-left, impact-flash-top-right, impact-flash-top-left;
+                }
+
+                &.right {
+                    animation-name: move-from-right, impact-flash-top-left;
+                }
             }
         }
     }
@@ -118,12 +120,17 @@
         Exit animation. This plays a slide similar to the entry animation
         but in reverse. The screenshake, impact effect, and initial pause
         are all skipped.
+
+        The animation played in JS lasts 1 second and exits after that;
+        this CSS animation is extended to 1.2 seconds to fully cover any
+        race conditions between the page navigation and the CSS animation
+        finishing.
     */
     &.exiting {
         .page > header,
         .page > section,
         .background-colour .panel {
-            animation-duration: 1s;
+            animation-duration: 1.2s;
             animation-timing-function: ease-in;
         }
 
@@ -269,27 +276,29 @@
 
 /*
     Keyframe definitions for the exit animation.
+    Complete the movement at 80% and hold for a further 0.2 seconds
+    to avoid flickering induced by timing inconsistencies.
 */
 @keyframes exit-to-top {
-    100% {
+    80%, 100% {
         transform: translate(0, -100%);
     }
 }
 
 @keyframes exit-to-left {
-    100% {
+    80%, 100% {
         transform: translate(-100%, 0);
     }
 }
 
 @keyframes exit-to-bottom {
-    100% {
+    80%, 100% {
         transform: translate(0, 100%);
     }
 }
 
 @keyframes exit-to-right {
-    100% {
+    80%, 100% {
         transform: translate(100%, 0);
     }
 }
